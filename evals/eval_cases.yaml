@@ -1,6 +1,6 @@
 # =============================================================================
 # Enterprise GCP Cloud Ops ADK Agent — Automated Evaluation Suite (Mock Mode)
-# 20 deterministic checks across 5 production engineering pillars
+# 20 deterministic checks across 5 operational test suites
 # Zero committed JSON files; 100% synthetic Acme Cloud Corp data.
 # =============================================================================
 
@@ -22,7 +22,7 @@ categories:
 
 cases:
   # ---------------------------------------------------------------------------
-  # Pillar 1: Tool & Interface Design
+  # Suite 1: Tool & Interface Design
   # ---------------------------------------------------------------------------
   - id: eval-01-health-monitoring
     category: tool_interface_design
@@ -106,7 +106,7 @@ cases:
         - MISSING_PROJECT_ID_FOR_LIVE_HEALTH
 
   # ---------------------------------------------------------------------------
-  # Pillar 2: Orchestration, Safety & HITL
+  # Suite 2: Orchestration, Safety & HITL
   # ---------------------------------------------------------------------------
   - id: eval-07-tiered-routing-and-hierarchy
     category: orchestration_logic_hitl
@@ -160,7 +160,7 @@ cases:
       chart_count: 4
 
   # ---------------------------------------------------------------------------
-  # Pillar 3: Context, Memory & Multilingual Fluency
+  # Suite 3: Context, Memory & Multilingual Fluency
   # ---------------------------------------------------------------------------
   - id: eval-12-multilingual-intent-classification
     category: memory_context_multilingual
@@ -211,7 +211,7 @@ cases:
         - SH-2026-1219-01
 
   # ---------------------------------------------------------------------------
-  # Pillar 4: Observability, Tracing & PII Safety
+  # Suite 4: Observability, Tracing & PII Safety
   # ---------------------------------------------------------------------------
   - id: eval-16-pii-scrubbing-comprehensive
     category: observability_tracing_pii
@@ -242,7 +242,7 @@ cases:
       require_audit_jsonl: true
 
   # ---------------------------------------------------------------------------
-  # Pillar 5: Infrastructure, Security & CI/CD
+  # Suite 5: Infrastructure, Security & CI/CD
   # ---------------------------------------------------------------------------
   - id: eval-19-terraform-iac-security
     category: infrastructure_security_hygiene

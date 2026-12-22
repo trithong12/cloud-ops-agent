@@ -699,8 +699,8 @@ def render_scene_1_title(data: dict[str, Any]) -> Image.Image:
         line_spacing=12,
     )
 
-    # 4 Capability Pillar Cards along bottom-left/center
-    pillars = [
+    # 4 Core Capability Cards along bottom-left/center
+    capabilities = [
         ("Proactive Health", "Personalized Service Health\nincident triage & alerts", CORAL),
         ("Read-Only Org Scan", "5 projects · 23 resources\n8 read-only IAM roles", BLUE),
         ("Daily FinOps Digest", "$5,200/mo savings identified\nFeatures & maintenance", TEAL),
@@ -709,12 +709,12 @@ def render_scene_1_title(data: dict[str, Any]) -> Image.Image:
     py = 610
     card_w = 272
     gap = 20
-    for idx, (ptitle, pdesc, accent) in enumerate(pillars):
+    for idx, (ctitle, cdesc, accent) in enumerate(capabilities):
         cx = 96 + idx * (card_w + gap)
         draw_card(draw, (cx, py, cx + card_w, py + 215), accent_top=accent)
-        draw.text((cx + 22, py + 34), ptitle, font=load_font("bold", 23), fill=WHITE)
+        draw.text((cx + 22, py + 34), ctitle, font=load_font("bold", 23), fill=WHITE)
         draw_wrapped(
-            draw, cx + 22, py + 78, pdesc, font=load_font("sans", 19), fill=TEXT_MUTED, max_w=card_w - 44
+            draw, cx + 22, py + 78, cdesc, font=load_font("sans", 19), fill=TEXT_MUTED, max_w=card_w - 44
         )
 
     # Right Summary Showcase Card (Live Synthetic Metrics)
@@ -1507,90 +1507,121 @@ def render_scene_6_observability_cicd(data: dict[str, Any]) -> Image.Image:
 
 
 def render_scene_7_outro(data: dict[str, Any]) -> Image.Image:
-    """Scene 7: Outro — Production Engineering Pillars & Public GitHub Repository."""
+    """Scene 7: Outro — User-Focused Cloud Ops Outcomes, Quickstart & GitHub Repo."""
     img = create_base_canvas()
     draw = ImageDraw.Draw(img)
 
-    # Top centered production architecture badge
-    badge_txt = "PRODUCTION ENGINEERING ARCHITECTURE  ·  GOOGLE ADK"
-    badge_w = text_width(draw, badge_txt, load_font("bold", 21)) + 52
+    # Top centered product badge
+    badge_txt = "OPEN-SOURCE GCP CLOUD OPS COPILOT  ·  GOOGLE ADK"
+    badge_w = text_width(draw, badge_txt, load_font("bold", 20)) + 52
     draw_pill(
         draw,
         (WIDTH - badge_w) // 2,
-        92,
+        84,
         badge_txt,
-        bg=EMERALD,
-        fg=(6, 40, 30),
-        font_size=21,
+        bg=BLUE,
+        fg=WHITE,
+        border=BLUE_BRIGHT,
+        font_size=20,
         pad_x=26,
-        height=48,
+        height=46,
     )
 
-    # Centered Headline
-    headline = "Enterprise Cloud Ops ADK Agent"
-    hfont = load_font("bold", 64)
+    # Centered Product Headline
+    headline = "Your AI Partner for Enterprise GCP Operations"
+    hfont = load_font("bold", 54)
     hw = text_width(draw, headline, hfont)
-    draw.text(((WIDTH - hw) // 2, 168), headline, font=hfont, fill=WHITE)
+    draw.text(((WIDTH - hw) // 2, 160), headline, font=hfont, fill=WHITE)
 
-    sub = "Proactive · Read-Only · Multilingual · Observable · Executive-Ready"
-    sfont = load_font("sans", 28)
+    # Multilingual & Read-Only Subheadline
+    sub = "Strictly Read-Only  ·  Offline Mock & Live GCP Modes  ·  EN / 繁體中文 / 简体中文"
+    sfont = load_font("cjk", 26)
     sw = text_width(draw, sub, sfont)
-    draw.text(((WIDTH - sw) // 2, 252), sub, font=sfont, fill=TEAL)
+    draw.text(((WIDTH - sw) // 2, 240), sub, font=sfont, fill=TEAL)
 
-    # 5 Production Engineering Pillar Cards across the center
-    pillar_cards = [
-        ("Tooling & Schemas", "Verified", "8 Read-Only IAM\nGuided Errors & PPTX", BLUE),
-        ("Context & Memory", "Verified", "SQLite + FTS5 Async\nCompaction & EN/ZH", TEAL),
-        ("Multi-Agent & HITL", "Verified", "Pro/Flash Routing\nParallel, Seq & HITL", AMBER),
-        ("Observability & PII", "Verified", "OTel + JSONL + PII\nIntent vs. Outcome", EMERALD),
-        ("Terraform & CI/CD", "Ready", "Terraform + Secrets\n20 Evals & GitHub CI", INDIGO),
+    # 4 Operator Outcome Cards across the center
+    outcome_cards = [
+        (
+            "24/7 Health Monitoring",
+            "Service Health API",
+            "Proactive regional incident alerts, posture status, and rapid triage summaries across projects.",
+            CORAL,
+            "bold",
+        ),
+        (
+            "Read-Only Org & IAM Scans",
+            "8 Viewer-Only Roles",
+            "Multi-project asset & spend visibility with zero write permissions and zero static JSON keys.",
+            BLUE_BRIGHT,
+            "bold",
+        ),
+        (
+            "Daily Releases & FinOps Digest",
+            "Morning Ops Briefing",
+            "New GCP launches, Active Assist cost savings, and upcoming maintenance windows in one feed.",
+            TEAL,
+            "bold",
+        ),
+        (
+            "Executive Monthly PPTX Reports",
+            "EN · 繁體中文 · 简体中文",
+            "HITL-approved 7-slide widescreen decks with 4 live 200-DPI charts for tickets, cases & EOS.",
+            AMBER,
+            "cjk",
+        ),
     ]
-    cw = 336
+    cw = 411
     cgap = 28
-    start_x = (WIDTH - (cw * 5 + cgap * 4)) // 2
-    cy = 340
-    for idx, (ptitle, pstatus, pdesc, col) in enumerate(pillar_cards):
+    start_x = (WIDTH - (cw * 4 + cgap * 3)) // 2
+    cy = 324
+    ch = 264
+    for idx, (otitle, otag, odesc, col, tag_style) in enumerate(outcome_cards):
         cx = start_x + idx * (cw + cgap)
-        draw_card(draw, (cx, cy, cx + cw, cy + 250), accent_top=col)
-        draw.text((cx + 24, cy + 30), ptitle, font=load_font("bold", 24), fill=WHITE)
-        # Crisp vector emerald checkmark badge + status text (font-independent)
-        badge_cx = cx + 40
-        badge_cy = cy + 98
-        r = 16
-        draw.ellipse(
-            (badge_cx - r, badge_cy - r, badge_cx + r, badge_cy + r),
-            fill=(6, 78, 59),
-            outline=EMERALD,
-            width=2,
+        draw_card(draw, (cx, cy, cx + cw, cy + ch), accent_top=col)
+        tfont = load_font("bold", 22)
+        draw.text((cx + 24, cy + 30), fit_single_line(draw, otitle, tfont, cw - 48), font=tfont, fill=WHITE)
+        draw_pill(
+            draw,
+            cx + 24,
+            cy + 74,
+            otag,
+            bg=CARD_BG_ALT,
+            fg=col,
+            border=col,
+            font_size=16,
+            pad_x=14,
+            height=34,
+            font_style=tag_style,
         )
-        draw.line(
-            [
-                (badge_cx - 7, badge_cy),
-                (badge_cx - 2, badge_cy + 6),
-                (badge_cx + 8, badge_cy - 6),
-            ],
-            fill=EMERALD,
-            width=3,
-        )
-        draw.text((cx + 68, cy + 80), pstatus, font=load_font("bold", 30), fill=EMERALD)
         draw_wrapped(
-            draw, cx + 24, cy + 148, pdesc, font=load_font("sans", 19), fill=TEXT_MUTED, max_w=cw - 48, line_spacing=8
+            draw,
+            cx + 24,
+            cy + 130,
+            odesc,
+            font=load_font("sans", 19),
+            fill=TEXT_LIGHT,
+            max_w=cw - 48,
+            line_spacing=9,
         )
 
-    # Public GitHub Repo CTA Banner
-    cta_box = (310, 646, 1610, 868)
+    # Quickstart & Public GitHub Repo Banner
+    cta_box = (200, 632, 1720, 896)
     draw_card(draw, cta_box, fill=(20, 34, 62), outline=BLUE_BRIGHT, radius=20, accent_top=TEAL)
-    cta_kicker = "OPEN-SOURCE PUBLIC REPOSITORY  (100% SYNTHETIC DATA · ZERO SECRETS)"
+
+    cta_kicker = "GET STARTED IN SECONDS — RUN OFFLINE OR DEPLOY TO CLOUD RUN WITH TERRAFORM"
     kfont = load_font("bold", 17)
-    draw.text(((WIDTH - text_width(draw, cta_kicker, kfont)) // 2, 676), cta_kicker, font=kfont, fill=TEAL)
+    draw.text(((WIDTH - text_width(draw, cta_kicker, kfont)) // 2, 662), cta_kicker, font=kfont, fill=TEAL)
 
     repo_url = "github.com/trithong12/cloud-ops-agent"
-    rfont = load_font("mono", 40)
-    draw.text(((WIDTH - text_width(draw, repo_url, rfont)) // 2, 718), repo_url, font=rfont, fill=WHITE)
+    rfont = load_font("mono", 38)
+    draw.text(((WIDTH - text_width(draw, repo_url, rfont)) // 2, 702), repo_url, font=rfont, fill=WHITE)
 
-    cmd = "git clone https://github.com/trithong12/cloud-ops-agent.git  &&  python main.py demo"
-    mfont = load_font("mono", 21)
-    draw.text(((WIDTH - text_width(draw, cmd, mfont)) // 2, 796), cmd, font=mfont, fill=BLUE_BRIGHT)
+    # Quickstart command bar inside CTA banner
+    qbar = (330, 774, 1590, 852)
+    draw.rounded_rectangle(qbar, radius=12, fill=TERM_BG, outline=BORDER_LIGHT, width=2)
+    qcmd = "$ python main.py demo    ·    $ adk web"
+    qfont = load_font("mono", 25)
+    draw.text(((WIDTH - text_width(draw, qcmd, qfont)) // 2, 798), qcmd, font=qfont, fill=BLUE_BRIGHT)
 
     draw_chrome(draw, 6, "", show_header=False)
     return img
@@ -2547,12 +2578,13 @@ def build_scene_specs() -> list[tuple[SceneSpec, Any]]:
                 chapter_idx=6,
                 title="Outro",
                 narration=(
-                    "Engineered across five production pillars — typed read-only tooling, "
-                    "persistent context and memory, multi-agent HITL orchestration, "
-                    "OpenTelemetry observability, and Terraform CI/CD — the Enterprise "
-                    "Cloud Ops ADK Agent is open source and ready to run offline or live. "
-                    "Explore the full codebase at github dot com slash trithong12 "
-                    "slash cloud ops agent."
+                    "Your AI partner for enterprise Google Cloud operations is open source "
+                    "and ready for your team today. Monitor service health around the clock, "
+                    "scan organizations with read-only IAM, receive daily FinOps digests, "
+                    "and generate multilingual executive PowerPoint reports in English, "
+                    "Traditional Chinese, or Simplified Chinese. Try the offline demo with "
+                    "python main dot py demo, launch the ADK web interface, or deploy with "
+                    "Terraform from github dot com slash trithong12 slash cloud ops agent."
                 ),
                 pause_after_sec=1.0,
             ),

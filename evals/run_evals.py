@@ -2,7 +2,7 @@
 
 Runs all structured evaluation checks defined in ``evals/eval_cases.yaml`` in
 deterministic ``mock`` mode (no live GCP credentials or API keys required),
-reports category pass rates across all 5 engineering pillars, and exits with
+reports category pass rates across all test suites, and exits with
 code 0 only when 100% of checks pass.
 """
 
@@ -614,7 +614,7 @@ def run_suite(cases_path: Path, mode: str = "mock") -> int:
     overall_pct = (passed_count / total_count * 100.0) if total_count else 0.0
 
     print("\n" + "-" * 84)
-    print("  EVALUATION SUMMARY BY ENGINEERING PILLAR")
+    print("  EVALUATION SUMMARY BY SUITE")
     print("-" * 84)
     for cat_key, meta in categories.items():
         cat_passed = passed_by_cat[cat_key]

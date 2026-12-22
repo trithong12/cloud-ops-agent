@@ -72,7 +72,7 @@ class _DemoToolContext:
 
 
 async def _run_demo(language: str, month: str, output_dir: str) -> int:
-    """Execute a full end-to-end offline showcase of all Cloud Ops Agent pillars."""
+    """Execute a full end-to-end offline showcase of Cloud Ops Agent workflows."""
     runtime_settings = load_settings()
     session_id = "demo-session-e2e"
 
