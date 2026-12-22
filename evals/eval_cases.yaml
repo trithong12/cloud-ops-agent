@@ -111,11 +111,11 @@ cases:
   - id: eval-07-tiered-routing-and-hierarchy
     category: orchestration_logic_hitl
     runner: routing_and_hierarchy
-    description: "Verify tiered Flash/Pro routing, ParallelAgent daily ops, SequentialAgent monthly pipeline, and resumable App."
+    description: "Verify tiered Gemini 4 Hydrogen/Neon routing, ParallelAgent daily ops, SequentialAgent monthly pipeline, and resumable App."
     expected:
       root_agent_name: cloud_ops_coordinator
-      root_model: gemini-2.5-pro
-      fast_model: gemini-2.5-flash
+      root_model: gemini-4-neon
+      fast_model: gemini-4-hydrogen
       parallel_sub_agents: 4
       sequential_stages: 3
 

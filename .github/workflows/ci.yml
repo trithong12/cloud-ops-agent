@@ -117,8 +117,8 @@ jobs:
     env:
       CLOUD_OPS_MODE: mock
       GCP_ORG_ID: "123456789012"
-      FAST_MODEL: gemini-2.5-flash
-      PRO_MODEL: gemini-2.5-pro
+      FAST_MODEL: gemini-4-hydrogen
+      PRO_MODEL: gemini-4-neon
       MPLBACKEND: Agg
     steps:
       - name: Checkout repository

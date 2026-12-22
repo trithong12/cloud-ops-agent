@@ -15,10 +15,10 @@ from typing import Any, Literal
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
-# Public GA Model Constants (Tiered Routing)
+# Public Gemini 4 Model Constants (Tiered Routing)
 # ---------------------------------------------------------------------------
-FAST_MODEL: str = os.environ.get("FAST_MODEL", "gemini-2.5-flash")
-PRO_MODEL: str = os.environ.get("PRO_MODEL", "gemini-2.5-pro")
+FAST_MODEL: str = os.environ.get("FAST_MODEL", "gemini-4-hydrogen")
+PRO_MODEL: str = os.environ.get("PRO_MODEL", "gemini-4-neon")
 
 SupportedMode = Literal["mock", "live"]
 SupportedLanguage = Literal["en", "zh-TW", "zh-CN"]
@@ -192,8 +192,8 @@ def load_settings() -> AppSettings:
         mode=mode,
         gcp_org_id=os.environ.get("GCP_ORG_ID", "123456789012").strip(),
         org_display_name=os.environ.get("GCP_ORG_NAME", "Acme Cloud Corp").strip(),
-        fast_model=os.environ.get("FAST_MODEL", "gemini-2.5-flash").strip(),
-        pro_model=os.environ.get("PRO_MODEL", "gemini-2.5-pro").strip(),
+        fast_model=os.environ.get("FAST_MODEL", "gemini-4-hydrogen").strip(),
+        pro_model=os.environ.get("PRO_MODEL", "gemini-4-neon").strip(),
         default_language=language,
         secret_manager_project_id=os.environ.get("SECRET_MANAGER_PROJECT_ID") or None,
         otel_exporter_otlp_endpoint=os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT") or None,

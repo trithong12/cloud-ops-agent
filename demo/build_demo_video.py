@@ -813,7 +813,7 @@ def render_scene_2_architecture(data: dict[str, Any]) -> Image.Image:
     draw_card(draw, c1, accent_top=TEAL)
     draw.text((90, 366), "SPECIALIST LlmAgent", font=load_font("bold", 15), fill=TEAL)
     draw.text((90, 392), "resource_scanner_agent", font=load_font("bold", 25), fill=WHITE)
-    draw_pill(draw, 90, 434, f"FLASH: {model_router.select_model('fast')}", bg=(19, 78, 74), fg=(153, 246, 228), border=TEAL, font_size=16, height=34)
+    draw_pill(draw, 90, 434, f"FAST: {model_router.select_model('fast')}", bg=(19, 78, 74), fg=(153, 246, 228), border=TEAL, font_size=16, height=34)
     c1_items = [
         "• scan_gcp_org_resources()",
         "  Multi-project Cloud Asset scan",
@@ -838,7 +838,7 @@ def render_scene_2_architecture(data: dict[str, Any]) -> Image.Image:
     draw_card(draw, c2, accent_top=BLUE)
     draw.text((592, 366), "CONCURRENT ParallelAgent (x4)", font=load_font("bold", 15), fill=BLUE_BRIGHT)
     draw.text((592, 392), "daily_ops_workflow", font=load_font("bold", 25), fill=WHITE)
-    draw_pill(draw, 1086, 386, "4x gemini-2.5-flash", bg=(19, 78, 74), fg=(153, 246, 228), border=TEAL, font_size=16, height=34)
+    draw_pill(draw, 1060, 386, f"4x {model_router.select_model('fast')}", bg=(19, 78, 74), fg=(153, 246, 228), border=TEAL, font_size=16, height=34)
 
     parallel_cards = [
         ("health_monitor_agent", "check_gcp_service_health", "Service Health incidents", CORAL),
@@ -863,9 +863,9 @@ def render_scene_2_architecture(data: dict[str, Any]) -> Image.Image:
     draw.text((1420, 392), "monthly_report_pipeline", font=load_font("bold", 25), fill=WHITE)
 
     stages = [
-        ("1. monthly_data_aggregator", "Flash · Tickets, Cases, EOS", TEAL),
-        ("2. executive_strategist", "Pro · KPI & ROI synthesis", BLUE_BRIGHT),
-        ("3. ppt_builder_agent", "Flash · HITL -> 7-slide PPTX", AMBER),
+        ("1. monthly_data_aggregator", "Hydrogen · Tickets, Cases, EOS", TEAL),
+        ("2. executive_strategist", "Neon · KPI & ROI synthesis", BLUE_BRIGHT),
+        ("3. ppt_builder_agent", "Hydrogen · HITL -> 7-slide PPTX", AMBER),
     ]
     sy = 448
     for idx, (sname, sdesc, col) in enumerate(stages):
@@ -2478,8 +2478,8 @@ def build_scene_specs() -> list[tuple[SceneSpec, Any]]:
                 title="Multi-Agent ADK Architecture",
                 narration=(
                     "Under the hood, a tiered multi-agent architecture optimizes both reasoning "
-                    "quality and latency. The root cloud ops coordinator runs on Gemini 2.5 Pro, "
-                    "delegating high-speed work to Gemini 2.5 Flash specialists: a resource "
+                    "quality and latency. The root cloud ops coordinator runs on Gemini 4 Neon, "
+                    "delegating high-speed work to Gemini 4 Hydrogen specialists: a resource "
                     "scanner agent, a four-way parallel daily ops workflow, and a three-stage "
                     "sequential monthly report pipeline, all backed by SQLite sessions, "
                     "asynchronous SQLite memory, and automatic context compaction."
@@ -2732,6 +2732,7 @@ def build_demo_video() -> Path:
         print(f"[4/5] Encoding 1080p H.264+AAC MP4 via macOS AVFoundation (~{elapsed:.1f}s total)...")
         verify_targets = {
             "scene_01_mission": scene_midpoints["scene_01_mission"],
+            "scene_02_arch": scene_midpoints["scene_02_architecture"],
             "scene_03_health_iam": scene_midpoints["scene_03_health_iam"],
             "scene_04_multilingual": scene_midpoints["scene_04_daily_digest"],
             "scene_05b_pptx": scene_midpoints["scene_05b_pptx_showcase"],

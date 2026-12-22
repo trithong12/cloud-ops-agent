@@ -13,8 +13,8 @@ agent_image        = "us-central1-docker.pkg.dev/acme-prod-core/cloud-ops-agent/
 enable_secret_manager   = true
 enable_org_iam_bindings = true
 cloud_ops_mode          = "live"
-fast_model              = "gemini-2.5-flash"
-pro_model               = "gemini-2.5-pro"
+fast_model              = "gemini-4-hydrogen"
+pro_model               = "gemini-4-neon"
 
 labels = {
   application   = "cloud-ops-agent"

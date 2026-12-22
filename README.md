@@ -1,6 +1,6 @@
 # Enterprise GCP Cloud Ops Multi-Agent (Google ADK)
 
-A production-grade, **strictly read-only** Google Cloud operations copilot built with the open-source **Google Agent Development Kit (`google-adk`)** and public GA Gemini models (`gemini-2.5-pro` & `gemini-2.5-flash`).
+A production-grade, **strictly read-only** Google Cloud operations copilot built with the open-source **Google Agent Development Kit (`google-adk`)** and **Gemini 4** models (`gemini-4-neon` & `gemini-4-hydrogen`).
 
 Designed for SRE, FinOps, and Cloud Platform teams to proactively monitor **GCP Service Health**, scan multi-project **Organization Asset Inventory**, compile **Daily Cloud Ops Digests** (new GCP releases, Active Assist FinOps savings, planned maintenance), track **End-of-Support (EOS)** risks, and export executive **Monthly GCP Achievement Reports (`.pptx`)** with embedded high-DPI Matplotlib charts behind a **Human-in-the-Loop (HITL)** approval gate.
 
@@ -21,13 +21,13 @@ Designed for SRE, FinOps, and Cloud Platform teams to proactively monitor **GCP 
 ```mermaid
 flowchart TD
     User["Cloud Ops Engineer (EN / zh-TW / zh-CN)"] --> GuardIn["before_model_guardrail<br/>Prompt Injection + Mutation Block + PII Scrub"]
-    GuardIn --> Root["cloud_ops_coordinator<br/>LlmAgent · gemini-2.5-pro"]
+    GuardIn --> Root["cloud_ops_coordinator<br/>LlmAgent · gemini-4-neon"]
 
-    Root --> Scanner["resource_scanner_agent<br/>LlmAgent · gemini-2.5-flash<br/>Org Scan (HITL deep_scan) + Read-Only IAM Plan"]
+    Root --> Scanner["resource_scanner_agent<br/>LlmAgent · gemini-4-hydrogen<br/>Org Scan (HITL deep_scan) + Read-Only IAM Plan"]
     Root --> Daily["daily_ops_workflow<br/>ParallelAgent"]
     Root --> Monthly["monthly_report_pipeline<br/>SequentialAgent"]
 
-    subgraph ParallelDaily ["Concurrent Daily Specialists (gemini-2.5-flash)"]
+    subgraph ParallelDaily ["Concurrent Daily Specialists (gemini-4-hydrogen)"]
         Daily --> D1["health_monitor_agent<br/>Service Health API"]
         Daily --> D2["release_digest_agent<br/>New GCP Features"]
         Daily --> D3["finops_optimizer_agent<br/>Active Assist Savings"]
@@ -35,15 +35,24 @@ flowchart TD
     end
 
     subgraph SequentialMonthly ["3-Stage Executive Report Pipeline"]
-        Monthly --> M1["1. monthly_data_aggregator_agent<br/>gemini-2.5-flash · Tickets + Cases + EOS"]
-        M1 --> M2["2. executive_strategist_agent<br/>gemini-2.5-pro · FinOps & EOS Synthesis"]
-        M2 --> M3["3. ppt_builder_agent<br/>gemini-2.5-flash · HITL Gate -> 7-Slide PPTX"]
+        Monthly --> M1["1. monthly_data_aggregator_agent<br/>gemini-4-hydrogen · Tickets + Cases + EOS"]
+        M1 --> M2["2. executive_strategist_agent<br/>gemini-4-neon · FinOps & EOS Synthesis"]
+        M2 --> M3["3. ppt_builder_agent<br/>gemini-4-hydrogen · HITL Gate -> 7-Slide PPTX"]
     end
 
     Root -.-> Mem["SqliteSessionService + AsyncSqliteMemoryService<br/>EventsCompactionConfig(6, 2)"]
     Root -.-> Obs["OpenTelemetry Spans + JSONL Logs<br/>Intent-vs-Outcome Audit + PII Scrubber"]
     M3 --> Deck["output/acme_gcp_monthly_report_YYYY-MM.pptx<br/>7 Slides · 4 Embedded 200-DPI Charts"]
 ```
+
+### Tiered Gemini 4 Model Routing
+
+The router (`agent/routing.py`) pairs low-latency execution with deep executive reasoning and can be overridden via environment variables (see `.env.example`):
+
+| Tier | Env Var | Default Model | Assigned Workloads |
+| :--- | :--- | :--- | :--- |
+| **Fast** | `FAST_MODEL` | `gemini-4-hydrogen` | Multi-project org scanning, Service Health monitoring, parallel Daily Ops Digest specialists, monthly data collection, PPTX builder |
+| **Pro / Executive** | `PRO_MODEL` | `gemini-4-neon` | Root coordinator (`cloud_ops_coordinator`), FinOps trade-off reasoning, executive monthly report strategist (`executive_strategist_agent`) |
 
 ---
 
@@ -175,4 +184,4 @@ Every push and pull request to `main` executes four automated verification jobs:
 
 - **100% Synthetic Data**: All mock inventory, projects (`acme-prod-core`, `acme-prod-payments`, `acme-staging-data`, `acme-analytics-bi`, `acme-dev-sandbox`), organization ID (`123456789012`), tickets, support cases, and personnel names represent the fictional **Acme Cloud Corp**.
 - **Zero Secrets & Zero Committed `.json` Files**: `.gitignore` blocks `.env`, `*.json`, `*.pem`, `*.key`, SQLite databases, and generated binary artifacts. All credentials are loaded dynamically from environment variables or Google Cloud Secret Manager at runtime.
-- **Public Open-Source Dependencies Only**: Built solely on public PyPI packages (`google-adk`, `google-genai`, `pydantic`, `python-pptx`, `matplotlib`, `opentelemetry-*`, `google-cloud-*`) and public GA Gemini models (`gemini-2.5-flash`, `gemini-2.5-pro`).
+- **Public Open-Source Dependencies Only**: Built solely on public PyPI packages (`google-adk`, `google-genai`, `pydantic`, `python-pptx`, `matplotlib`, `opentelemetry-*`, `google-cloud-*`) and Gemini 4 models (`gemini-4-hydrogen`, `gemini-4-neon`).

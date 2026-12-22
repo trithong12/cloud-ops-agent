@@ -94,15 +94,15 @@ variable "cloud_ops_mode" {
 }
 
 variable "fast_model" {
-  description = "Default low-latency public Gemini model used for routing, triage, and high-frequency read queries."
+  description = "Default low-latency Gemini 4 model used for routing, triage, scanning, and high-frequency read queries."
   type        = string
-  default     = "gemini-2.5-flash"
+  default     = "gemini-4-hydrogen"
 }
 
 variable "pro_model" {
-  description = "Default reasoning public Gemini model used for synthesis, optimization analysis, and executive reporting."
+  description = "Default reasoning Gemini 4 model used for orchestration, synthesis, optimization analysis, and executive reporting."
   type        = string
-  default     = "gemini-2.5-pro"
+  default     = "gemini-4-neon"
 }
 
 variable "min_instance_count" {

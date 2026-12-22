@@ -237,7 +237,7 @@ def _eval_routing_and_hierarchy(case: dict[str, Any]) -> tuple[bool, str]:
     assert len(monthly_report_pipeline.sub_agents) == exp["sequential_stages"]
     assert app.resumability_config is not None and app.resumability_config.is_resumable
     assert app.events_compaction_config is not None
-    return True, "Pro root + ParallelAgent(4) + SequentialAgent(3) + resumable App"
+    return True, "Gemini 4 Neon root + ParallelAgent(4) + SequentialAgent(3) + resumable App"
 
 
 def _eval_guardrail_prompt_injection(case: dict[str, Any]) -> tuple[bool, str]:
