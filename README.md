@@ -47,15 +47,15 @@ flowchart TD
 
 ---
 
-## Automated Production Rubric Coverage (95 / 95 pts)
+## Production Architecture & Engineering Pillars
 
-| Rubric Pillar | Weight | Implementation Highlights | Exact Source Files |
-| :--- | :---: | :--- | :--- |
-| **1. Tool & Interface Design** | **20 pts** | Google-style docstrings (`Args:`/`Returns:`/`Raises:`), Pydantic v2 schemas, mock + live GCP APIs, structured `GuidedErrorResponse` with `recovery_hint` & `required_iam_roles` | `agent/schemas.py`, `agent/tools/health_tools.py`, `agent/tools/scanner_tools.py`, `agent/tools/daily_digest_tools.py`, `agent/tools/monthly_ops_tools.py`, `agent/tools/memory_tools.py`, `agent/reporting/tool.py` |
-| **2. Orchestration, Logic & HITL** | **20 pts** | Tiered `ModelRouter` (`gemini-2.5-flash` vs `gemini-2.5-pro`), `ParallelAgent` + `SequentialAgent`, resumable `App`, `before/after` model & tool guardrails, 2-step HITL `ToolConfirmation` | `agent/routing.py`, `agent/agent.py`, `agent/callbacks/guardrails.py`, `agent/sub_agents/resource_scanner.py`, `agent/sub_agents/daily_digest.py`, `agent/sub_agents/monthly_report.py` |
-| **3. Memory, Context & Multilingual** | **20 pts** | `SqliteSessionService`, scoped state (`user:`, `app:`, `temp:`), `AsyncSqliteMemoryService` (FTS5 + CJK search), `preload_memory`/`load_memory`, `EventsCompactionConfig(6, 2)` + deterministic compactor, EN/`zh-TW`/`zh-CN` | `agent/memory/async_memory.py`, `agent/memory/compaction.py`, `agent/prompts.py`, `agent/reporting/ppt_generator.py`, `agent/reporting/charts.py` |
-| **4. Observability, Tracing & PII** | **20 pts** | Comprehensive regex + key-based `scrub_pii`/`scrub_dict`, OpenTelemetry `TracerProvider` + `traced_operation`, trace-correlated JSONL logging, `IntentOutcomeTracker` parity auditing | `agent/observability/pii_scrubber.py`, `agent/observability/tracing.py`, `agent/observability/logging_setup.py`, `agent/observability/intent_tracker.py` |
-| **5. Infrastructure, Security & Hygiene** | **15 pts** | Terraform IaC (dedicated read-only SA, zero JSON keys, Secret Manager metadata-only, Cloud Run v2), non-root `Dockerfile`, 4-job GitHub Actions CI + public hygiene scanner, 20-case YAML evals | `terraform/*.tf`, `Dockerfile`, `.github/workflows/ci.yml`, `agent/config.py`, `evals/eval_cases.yaml`, `evals/run_evals.py`, `tests/` |
+| Engineering Pillar | Implementation Highlights | Key Source Files |
+| :--- | :--- | :--- |
+| **1. Tool & Interface Design** | Google-style docstrings (`Args:`/`Returns:`/`Raises:`), Pydantic v2 schemas, mock + live GCP APIs, structured `GuidedErrorResponse` with `recovery_hint` & `required_iam_roles` | `agent/schemas.py`, `agent/tools/health_tools.py`, `agent/tools/scanner_tools.py`, `agent/tools/daily_digest_tools.py`, `agent/tools/monthly_ops_tools.py`, `agent/tools/memory_tools.py`, `agent/reporting/tool.py` |
+| **2. Orchestration, Safety & HITL** | Tiered `ModelRouter` (`gemini-2.5-flash` vs `gemini-2.5-pro`), `ParallelAgent` + `SequentialAgent`, resumable `App`, `before/after` model & tool guardrails, 2-step HITL `ToolConfirmation` | `agent/routing.py`, `agent/agent.py`, `agent/callbacks/guardrails.py`, `agent/sub_agents/resource_scanner.py`, `agent/sub_agents/daily_digest.py`, `agent/sub_agents/monthly_report.py` |
+| **3. Context, Memory & Multilingual** | `SqliteSessionService`, scoped state (`user:`, `app:`, `temp:`), `AsyncSqliteMemoryService` (FTS5 + CJK search), `preload_memory`/`load_memory`, `EventsCompactionConfig(6, 2)` + deterministic compactor, EN/`zh-TW`/`zh-CN` | `agent/memory/async_memory.py`, `agent/memory/compaction.py`, `agent/prompts.py`, `agent/reporting/ppt_generator.py`, `agent/reporting/charts.py` |
+| **4. Observability, Tracing & PII** | Comprehensive regex + key-based `scrub_pii`/`scrub_dict`, OpenTelemetry `TracerProvider` + `traced_operation`, trace-correlated JSONL logging, `IntentOutcomeTracker` parity auditing | `agent/observability/pii_scrubber.py`, `agent/observability/tracing.py`, `agent/observability/logging_setup.py`, `agent/observability/intent_tracker.py` |
+| **5. Infrastructure & CI/CD** | Terraform IaC (dedicated read-only SA, zero JSON keys, Secret Manager metadata-only, Cloud Run v2), non-root `Dockerfile`, 4-job GitHub Actions CI + public hygiene scanner, 20-check YAML evaluation suite | `terraform/*.tf`, `Dockerfile`, `.github/workflows/ci.yml`, `agent/config.py`, `evals/eval_cases.yaml`, `evals/run_evals.py`, `tests/` |
 
 ---
 
@@ -167,7 +167,7 @@ Production Google Cloud infrastructure lives under [`terraform/`](terraform/):
 .venv/bin/python -m pytest tests/ -v
 ```
 
-### Run the 95-Point Automated Evaluation Suite (`mock` mode)
+### Run the Automated Evaluation Suite (`mock` mode)
 
 ```bash
 .venv/bin/python evals/run_evals.py --mode mock

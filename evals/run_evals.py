@@ -1,9 +1,9 @@
 """Automated Evaluation Harness for the Enterprise GCP Cloud Ops ADK Agent.
 
-Runs all structured evaluation cases defined in ``evals/eval_cases.yaml`` in
+Runs all structured evaluation checks defined in ``evals/eval_cases.yaml`` in
 deterministic ``mock`` mode (no live GCP credentials or API keys required),
-scores all 5 production rubric pillars (95 total points), and exits with code 0
-only when 100% of cases pass.
+reports category pass rates across all 5 engineering pillars, and exits with
+code 0 only when 100% of checks pass.
 """
 
 from __future__ import annotations
@@ -87,11 +87,10 @@ EVAL_SCRATCH_DIR = REPO_ROOT / ".tmp" / "eval_runs"
 
 @dataclass
 class EvalOutcome:
-    """Result record for a single evaluation case."""
+    """Result record for a single evaluation check."""
 
     case_id: str
     category: str
-    points: int
     passed: bool
     detail: str
 
@@ -572,31 +571,30 @@ RUNNERS: dict[str, Any] = {
 
 
 def run_suite(cases_path: Path, mode: str = "mock") -> int:
-    """Execute all YAML evaluation cases and print the rubric scorecard."""
+    """Execute all YAML evaluation checks and print the category summary."""
     os.environ["CLOUD_OPS_MODE"] = mode
     EVAL_SCRATCH_DIR.mkdir(parents=True, exist_ok=True)
 
     spec = yaml.safe_load(cases_path.read_text(encoding="utf-8"))
-    categories = spec["rubric_categories"]
+    categories = spec["categories"]
     cases = spec["cases"]
 
     outcomes: list[EvalOutcome] = []
-    earned_by_cat: dict[str, int] = defaultdict(int)
-    max_by_cat: dict[str, int] = defaultdict(int)
+    passed_by_cat: dict[str, int] = defaultdict(int)
+    total_by_cat: dict[str, int] = defaultdict(int)
 
     print("=" * 84)
-    print(f"  CLOUD OPS ADK AGENT EVALUATION SUITE  |  mode={mode}  |  cases={len(cases)}")
+    print(f"  CLOUD OPS ADK AGENT EVALUATION SUITE  |  mode={mode}  |  checks={len(cases)}")
     print("=" * 84)
 
     for case in cases:
         case_id = case["id"]
         cat = case["category"]
-        pts = int(case["points"])
-        max_by_cat[cat] += pts
+        total_by_cat[cat] += 1
         runner_fn = RUNNERS.get(case["runner"])
         if runner_fn is None:
-            outcomes.append(EvalOutcome(case_id, cat, pts, False, f"Unknown runner '{case['runner']}'"))
-            print(f"  [FAIL] {case_id:38} (0/{pts:2d} pts) -> Unknown runner")
+            outcomes.append(EvalOutcome(case_id, cat, False, f"Unknown runner '{case['runner']}'"))
+            print(f"  [FAIL] {case_id:40} -> Unknown runner")
             continue
 
         try:
@@ -606,34 +604,31 @@ def run_suite(cases_path: Path, mode: str = "mock") -> int:
             detail = f"{type(exc).__name__}: {exc}"
 
         if passed:
-            earned_by_cat[cat] += pts
+            passed_by_cat[cat] += 1
         tag = "PASS" if passed else "FAIL"
-        score_str = f"{pts if passed else 0}/{pts}"
-        print(f"  [{tag}] {case_id:38} ({score_str:>5} pts) -> {detail}")
-        outcomes.append(EvalOutcome(case_id, cat, pts, passed, detail))
+        print(f"  [{tag}] {case_id:40} -> {detail}")
+        outcomes.append(EvalOutcome(case_id, cat, passed, detail))
 
-    total_earned = sum(earned_by_cat.values())
-    total_max = sum(max_by_cat.values())
     passed_count = sum(1 for o in outcomes if o.passed)
+    total_count = len(outcomes)
+    overall_pct = (passed_count / total_count * 100.0) if total_count else 0.0
 
     print("\n" + "-" * 84)
-    print("  RUBRIC SCORECARD (95-POINT PRODUCTION AGENT RUBRIC)")
+    print("  EVALUATION SUMMARY BY ENGINEERING PILLAR")
     print("-" * 84)
     for cat_key, meta in categories.items():
-        earned = earned_by_cat[cat_key]
-        maximum = int(meta["max_points"])
-        status = "PASS" if earned == maximum else "FAIL"
-        print(f"  [{status}] {meta['title']:46} {earned:2d} / {maximum:2d} pts")
+        cat_passed = passed_by_cat[cat_key]
+        cat_total = total_by_cat[cat_key]
+        cat_pct = (cat_passed / cat_total * 100.0) if cat_total else 0.0
+        status = "PASS" if cat_passed == cat_total and cat_total > 0 else "FAIL"
+        print(f"  [{status}] {meta['title']:46} {cat_passed:2d} / {cat_total:2d} ({cat_pct:5.1f}%)")
     print("-" * 84)
-    print(
-        f"  TOTAL: {passed_count}/{len(outcomes)} cases passed  |  "
-        f"SCORE: {total_earned} / {total_max} pts"
-    )
+    print(f"  TOTAL: {passed_count} / {total_count} checks passed ({overall_pct:.1f}%)")
     print("=" * 84)
 
     # Clean up temporary evaluation scratch artifacts after run.
     shutil.rmtree(EVAL_SCRATCH_DIR, ignore_errors=True)
-    return 0 if passed_count == len(outcomes) and total_earned == total_max else 1
+    return 0 if total_count > 0 and passed_count == total_count else 1
 
 
 def main() -> int:

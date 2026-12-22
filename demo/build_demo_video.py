@@ -1487,7 +1487,7 @@ def render_scene_6_observability_cicd(data: dict[str, Any]) -> Image.Image:
         (
             "GitHub Actions CI (.github/workflows/ci.yml)",
             "• Job 1: ruff lint + strict Public Hygiene Scan\n"
-            "• Job 2: pytest unit suite + mock eval scorecard\n"
+            "• Job 2: pytest unit suite + 20-check mock evals\n"
             "• Job 3: terraform fmt & validate\n"
             "• Job 4: Docker container build verification",
             EMERALD,
@@ -1507,12 +1507,12 @@ def render_scene_6_observability_cicd(data: dict[str, Any]) -> Image.Image:
 
 
 def render_scene_7_outro(data: dict[str, Any]) -> Image.Image:
-    """Scene 7: Outro — 95/95 Rubric Coverage & Public GitHub Repository."""
+    """Scene 7: Outro — Production Engineering Pillars & Public GitHub Repository."""
     img = create_base_canvas()
     draw = ImageDraw.Draw(img)
 
-    # Top centered score badge
-    badge_txt = "ENTERPRISE RUBRIC  ·  95 / 95 POINTS"
+    # Top centered production architecture badge
+    badge_txt = "PRODUCTION ENGINEERING ARCHITECTURE  ·  GOOGLE ADK"
     badge_w = text_width(draw, badge_txt, load_font("bold", 21)) + 52
     draw_pill(
         draw,
@@ -1537,25 +1537,44 @@ def render_scene_7_outro(data: dict[str, Any]) -> Image.Image:
     sw = text_width(draw, sub, sfont)
     draw.text(((WIDTH - sw) // 2, 252), sub, font=sfont, fill=TEAL)
 
-    # 5 Rubric Pillar Cards across the center (matches evals/eval_cases.yaml 95-pt breakdown)
-    rubric_cards = [
-        ("Tools & Interface", "20 / 20", "8 Read-Only IAM\nGuided Errors & PPTX", BLUE),
-        ("Orchestration", "20 / 20", "Pro/Flash Routing\nParallel, Seq & HITL", TEAL),
-        ("Memory & Lang", "20 / 20", "SQLite + FTS5 Async\nCompaction & EN/ZH", AMBER),
-        ("Observability", "20 / 20", "OTel + JSONL + PII\nIntent vs. Outcome", EMERALD),
-        ("Infra & Hygiene", "15 / 15", "Terraform + Secrets\n20 Evals & CI/CD", INDIGO),
+    # 5 Production Engineering Pillar Cards across the center
+    pillar_cards = [
+        ("Tooling & Schemas", "Verified", "8 Read-Only IAM\nGuided Errors & PPTX", BLUE),
+        ("Context & Memory", "Verified", "SQLite + FTS5 Async\nCompaction & EN/ZH", TEAL),
+        ("Multi-Agent & HITL", "Verified", "Pro/Flash Routing\nParallel, Seq & HITL", AMBER),
+        ("Observability & PII", "Verified", "OTel + JSONL + PII\nIntent vs. Outcome", EMERALD),
+        ("Terraform & CI/CD", "Ready", "Terraform + Secrets\n20 Evals & GitHub CI", INDIGO),
     ]
     cw = 336
     cgap = 28
     start_x = (WIDTH - (cw * 5 + cgap * 4)) // 2
     cy = 340
-    for idx, (rtitle, rscore, rdesc, col) in enumerate(rubric_cards):
+    for idx, (ptitle, pstatus, pdesc, col) in enumerate(pillar_cards):
         cx = start_x + idx * (cw + cgap)
         draw_card(draw, (cx, cy, cx + cw, cy + 250), accent_top=col)
-        draw.text((cx + 24, cy + 30), rtitle, font=load_font("bold", 24), fill=WHITE)
-        draw.text((cx + 24, cy + 78), rscore, font=load_font("bold", 42), fill=col)
+        draw.text((cx + 24, cy + 30), ptitle, font=load_font("bold", 24), fill=WHITE)
+        # Crisp vector emerald checkmark badge + status text (font-independent)
+        badge_cx = cx + 40
+        badge_cy = cy + 98
+        r = 16
+        draw.ellipse(
+            (badge_cx - r, badge_cy - r, badge_cx + r, badge_cy + r),
+            fill=(6, 78, 59),
+            outline=EMERALD,
+            width=2,
+        )
+        draw.line(
+            [
+                (badge_cx - 7, badge_cy),
+                (badge_cx - 2, badge_cy + 6),
+                (badge_cx + 8, badge_cy - 6),
+            ],
+            fill=EMERALD,
+            width=3,
+        )
+        draw.text((cx + 68, cy + 80), pstatus, font=load_font("bold", 30), fill=EMERALD)
         draw_wrapped(
-            draw, cx + 24, cy + 148, rdesc, font=load_font("sans", 19), fill=TEXT_MUTED, max_w=cw - 48, line_spacing=8
+            draw, cx + 24, cy + 148, pdesc, font=load_font("sans", 19), fill=TEXT_MUTED, max_w=cw - 48, line_spacing=8
         )
 
     # Public GitHub Repo CTA Banner
@@ -2528,9 +2547,11 @@ def build_scene_specs() -> list[tuple[SceneSpec, Any]]:
                 chapter_idx=6,
                 title="Outro",
                 narration=(
-                    "Scoring ninety-five out of ninety-five across all enterprise agent pillars, "
-                    "the Enterprise Cloud Ops ADK Agent is open source and ready to run offline "
-                    "or live. Explore the full codebase at github dot com slash trithong12 "
+                    "Engineered across five production pillars — typed read-only tooling, "
+                    "persistent context and memory, multi-agent HITL orchestration, "
+                    "OpenTelemetry observability, and Terraform CI/CD — the Enterprise "
+                    "Cloud Ops ADK Agent is open source and ready to run offline or live. "
+                    "Explore the full codebase at github dot com slash trithong12 "
                     "slash cloud ops agent."
                 ),
                 pause_after_sec=1.0,
@@ -2646,6 +2667,8 @@ def build_demo_video() -> Path:
             "scene_02_arch": scene_midpoints["scene_02_architecture"],
             "scene_04_multilingual": scene_midpoints["scene_04_daily_digest"],
             "scene_05b_pptx": scene_midpoints["scene_05b_pptx_showcase"],
+            "scene_06_obs_cicd": scene_midpoints["scene_06_observability_cicd"],
+            "scene_07_outro": scene_midpoints["scene_07_outro"],
         }
         summary = verify_and_extract_frames(FINAL_VIDEO_PATH, ffmpeg_bin, verify_targets)
         print(json.dumps(summary, indent=2))
@@ -2680,6 +2703,8 @@ def build_demo_video() -> Path:
             "scene_03_health_iam": scene_midpoints["scene_03_health_iam"],
             "scene_04_multilingual": scene_midpoints["scene_04_daily_digest"],
             "scene_05b_pptx": scene_midpoints["scene_05b_pptx_showcase"],
+            "scene_06_obs_cicd": scene_midpoints["scene_06_observability_cicd"],
+            "scene_07_outro": scene_midpoints["scene_07_outro"],
         }
         print("[5/5] Probing final fast-start MP4 streams & extracting inspection frames...")
         summary = encode_and_verify_avfoundation(
