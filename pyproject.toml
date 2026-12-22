@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloud-ops-agent"
+version = "0.1.0"
+description = "Enterprise GCP Cloud Operations Multi-Agent built with Google ADK"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "google-adk>=1.0.0,<2.0.0",
+    "google-genai>=1.10.0,<2.0.0",
+    "pydantic>=2.7.0,<3.0.0",
+    "python-pptx>=1.0.2,<2.0.0",
+    "matplotlib>=3.9.0,<4.0.0",
+    "Pillow>=10.4.0,<12.0.0",
+    "pyyaml>=6.0.2,<7.0.0",
+    "aiosqlite>=0.20.0,<1.0.0",
+    "sqlalchemy>=2.0.35,<3.0.0",
+    "opentelemetry-api>=1.27.0,<2.0.0",
+    "opentelemetry-sdk>=1.27.0,<2.0.0",
+    "opentelemetry-exporter-otlp>=1.27.0,<2.0.0",
+    "google-cloud-secret-manager>=2.21.0,<3.0.0",
+    "google-cloud-asset>=3.28.0,<4.0.0",
+    "google-cloud-recommender>=2.15.0,<3.0.0",
+    "google-cloud-servicehealth>=0.1.0,<2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0,<9.0.0",
+    "pytest-asyncio>=0.24.0,<1.0.0",
+    "ruff>=0.8.0,<1.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["agent*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]

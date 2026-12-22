@@ -1,0 +1,25 @@
+# =============================================================================
+# Synthetic Example Variables for Acme Cloud Corp (100% Fictional Placeholders)
+# =============================================================================
+# Copy to `terraform.tfvars` (gitignored) and replace with your own GCP IDs.
+# Never commit real project IDs, organization IDs, or secrets.
+
+project_id         = "acme-prod-core"
+organization_id    = "123456789012"
+region             = "us-central1"
+service_account_id = "cloud-ops-readonly-sa"
+agent_image        = "us-central1-docker.pkg.dev/acme-prod-core/cloud-ops-agent/cloud-ops-agent:v1.0.0"
+
+enable_secret_manager   = true
+enable_org_iam_bindings = true
+cloud_ops_mode          = "live"
+fast_model              = "gemini-2.5-flash"
+pro_model               = "gemini-2.5-pro"
+
+labels = {
+  application   = "cloud-ops-agent"
+  environment   = "production"
+  managed_by    = "terraform"
+  organization  = "acme-cloud-corp"
+  security_tier = "read-only"
+}

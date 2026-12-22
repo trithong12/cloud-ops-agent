@@ -1,0 +1,40 @@
+# Sensitive secrets and credentials (strictly excluded)
+.env
+*.json
+*.pem
+
+# Additional environment and key exclusions
+.env.*
+!.env.example
+*.key
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Temporary, local DB, and generated output artifacts
+.tmp/
+output/
+demo/*.mp4
+*.sqlite
+*.sqlite3
+*.db
+
+# Terraform local state and cache
+.terraform/
+*.tfstate*
+
+# OS / IDE metadata
+.DS_Store
+.vscode/
+.idea/
